@@ -801,6 +801,28 @@ body {
   outline-offset: 1px;
 }
 
+.fs-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.fs-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.65rem;
+  cursor: pointer;
+}
+
+.fs-select-chevron {
+  position: absolute;
+  right: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--fs-text-muted);
+  pointer-events: none;
+}
+
 .fs-textarea {
   resize: vertical;
   min-height: 7rem;

@@ -1,6 +1,6 @@
 import { $, component$, useSignal, useStore } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
-import { ArrowRight, ExternalLink } from "lucide";
+import { ArrowRight, ChevronDown, ExternalLink } from "lucide";
 import { Icon, SocialIcon } from "../../components/ui/Icon";
 import { PageHero } from "../../components/ui/PageHero";
 import { COMPANY_CONTACT } from "../../data/company";
@@ -99,18 +99,23 @@ export default component$(() => {
 
                   <label class="fs-field">
                     <span class="fs-field-label">Topic</span>
-                    <select
-                      class="fs-input"
-                      value={form.topic}
-                      onChange$={(_, el) => {
-                        form.topic = el.value;
-                      }}
-                    >
-                      <option value="Product Inquiry">Product Inquiry</option>
-                      <option value="Custom Engineering">Custom Engineering</option>
-                      <option value="Partnerships">Partnerships</option>
-                      <option value="Careers">Careers</option>
-                    </select>
+                    <div class="fs-select-wrap">
+                      <select
+                        class="fs-input fs-select"
+                        value={form.topic}
+                        onChange$={(_, el) => {
+                          form.topic = el.value;
+                        }}
+                      >
+                        <option value="Product Inquiry">Product Inquiry</option>
+                        <option value="Custom Engineering">Custom Engineering</option>
+                        <option value="Partnerships">Partnerships</option>
+                        <option value="Careers">Careers</option>
+                      </select>
+                      <span class="fs-select-chevron" aria-hidden="true">
+                        <Icon icon={ChevronDown} size={16} />
+                      </span>
+                    </div>
                   </label>
 
                   <label class="fs-field">
