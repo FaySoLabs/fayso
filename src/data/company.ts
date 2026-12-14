@@ -83,10 +83,15 @@ export const OPEN_ROLES: readonly CareerRole[] = [
 export const COMPANY_CONTACT = {
   email: "contact@fayso.org",
   founder: {
+    id: "faraaz-khan",
     name: "Faraaz Khan",
     role: "Founder & Chief Architect",
     email: "contact@byfaraaz.com",
     linkedin: "https://www.linkedin.com/in/FaraazKhhan",
+    linkedinHandle: "FaraazKhhan",
+    x: "https://x.com/FaraazKhhan",
+    xHandle: "FaraazKhhan",
+    githubHandle: "fvrvz",
     bio: "Software engineer and product builder focused on crafting fast, reliable, and thoughtfully designed software products for businesses and teams.",
   },
   socials: [

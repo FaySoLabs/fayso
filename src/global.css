@@ -2384,3 +2384,45 @@ body {
   padding: 1.5rem 0.5rem;
   color: var(--fs-text);
 }
+
+
+/* ===== Team Avatar & Direct Lucide Social Icon Links ===== */
+.fs-team-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.fs-leader-avatar {
+  overflow: hidden;
+}
+
+.fs-leader-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fs-leader-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.15rem;
+}
+
+.fs-team-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fs-text-muted);
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.fs-team-icon-link:hover {
+  color: var(--fs-accent);
+  transform: translateY(-2px);
+}

@@ -1,10 +1,15 @@
-import { component$ } from "@qwik.dev/core";
+import { $, component$, useSignal } from "@qwik.dev/core";
 import { Link, type DocumentHead } from "@qwik.dev/router";
-import { ArrowRight, ExternalLink } from "lucide";
-import { Icon } from "../../components/ui/Icon";
+import { ArrowRight, Mail } from "lucide";
+import { Icon, SocialIcon } from "../../components/ui/Icon";
 import { PageHero } from "../../components/ui/PageHero";
 import { SectionHeader } from "../../components/ui/SectionHeader";
 import { COMPANY_CONTACT } from "../../data/company";
+import {
+  getInitials,
+  resolveTeamAvatarCandidates,
+  type TeamMember,
+} from "../../services/team.service";
 
 const VALUES = [
   {
@@ -27,9 +32,95 @@ const VALUES = [
   },
 ] as const;
 
-export default component$(() => {
-  const { founder } = COMPANY_CONTACT;
+const TEAM_MEMBERS: readonly TeamMember[] = [COMPANY_CONTACT.founder];
 
+const TeamMemberCard = component$<{ member: TeamMember }>(({ member }) => {
+  const candidates = resolveTeamAvatarCandidates(member);
+  const candidateIdx = useSignal(0);
+  const currentSrc = candidates[candidateIdx.value];
+
+  const handleImgError = $(() => {
+    candidateIdx.value = candidateIdx.value + 1;
+  });
+
+  return (
+    <div class="fs-leader-card">
+      <div class="fs-leader-avatar">
+        {currentSrc ? (
+          <img
+            src={currentSrc}
+            alt={member.name}
+            width={112}
+            height={112}
+            class="fs-leader-avatar-img"
+            loading="eager"
+            onError$={handleImgError}
+          />
+        ) : (
+          <span aria-hidden="true">{getInitials(member.name)}</span>
+        )}
+      </div>
+
+      <div class="fs-leader-body">
+        <span class="fs-kicker">{member.role}</span>
+        <h2 class="fs-leader-name">{member.name}</h2>
+        <p class="fs-pillar-desc">{member.bio}</p>
+
+        <div class="fs-leader-social-icons">
+          <a
+            href={`mailto:${member.email}`}
+            class="fs-team-icon-link"
+            aria-label={`Email ${member.name}`}
+            title={member.email}
+          >
+            <Icon icon={Mail} size={18} />
+          </a>
+
+          {member.linkedinHandle && (
+            <a
+              href={`https://www.linkedin.com/in/${member.linkedinHandle}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="fs-team-icon-link"
+              aria-label={`${member.name} on LinkedIn`}
+              title="LinkedIn"
+            >
+              <SocialIcon name="LinkedIn" />
+            </a>
+          )}
+
+          {member.xHandle && (
+            <a
+              href={`https://x.com/${member.xHandle}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="fs-team-icon-link"
+              aria-label={`${member.name} on X`}
+              title={`@${member.xHandle} on X`}
+            >
+              <SocialIcon name="X" />
+            </a>
+          )}
+
+          {member.githubHandle && (
+            <a
+              href={`https://github.com/${member.githubHandle}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="fs-team-icon-link"
+              aria-label={`${member.name} on GitHub`}
+              title={`GitHub @${member.githubHandle}`}
+            >
+              <SocialIcon name="GitHub" />
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+});
+
+export default component$(() => {
   return (
     <>
       <PageHero
@@ -39,31 +130,10 @@ export default component$(() => {
       />
 
       <section class="fs-section fs-band-alt">
-        <div class="fs-container">
-          <div class="fs-leader-card">
-            <div class="fs-leader-avatar" aria-hidden="true">
-              FK
-            </div>
-            <div class="fs-leader-body">
-              <span class="fs-kicker">{founder.role}</span>
-              <h2 class="fs-leader-name">{founder.name}</h2>
-              <p class="fs-pillar-desc">{founder.bio}</p>
-              <div class="fs-leader-actions">
-                <a href={`mailto:${founder.email}`} class="fs-link-pill">
-                  {founder.email}
-                </a>
-                <a
-                  href={founder.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  class="fs-link-pill"
-                >
-                  LinkedIn
-                  <Icon icon={ExternalLink} size={12} strokeWidth={2.2} />
-                </a>
-              </div>
-            </div>
-          </div>
+        <div class="fs-container fs-team-stack">
+          {TEAM_MEMBERS.map((member) => (
+            <TeamMemberCard key={member.id} member={member} />
+          ))}
         </div>
       </section>
 
