@@ -1,29 +1,28 @@
-import { component$ } from "@builder.io/qwik";
-import type { DocumentHead } from "@builder.io/qwik-city";
-import ImgFaysoLogo from "~/media/fayso-logo.svg?jsx";
+import { component$ } from "@qwik.dev/core";
+import type { DocumentHead } from "@qwik.dev/router";
+import { CompanyCta } from "../components/CompanyCta";
+import { Hero } from "../components/Hero";
+import { ProductShowcase } from "../components/ProductShowcase";
+import { Services } from "../components/Services";
 
 export default component$(() => {
   return (
-    <div class="flex items-center justify-center min-h-screen container">
-      <div>
-        <ImgFaysoLogo class="w-full" />
-        <h1>Hi 👋</h1>
-        <div class="text-3xl">
-          Can't wait to show you what we are cooking...
-          <br />
-          But please wait we are still working on our landing page
-        </div>
-      </div>
-    </div>
+    <>
+      <Hero />
+      <Services />
+      <ProductShowcase />
+      <CompanyCta />
+    </>
   );
 });
 
 export const head: DocumentHead = {
-  title: "Welcome to FaySo",
+  title: "FaySo Labs — Software Crafted with Quiet Precision",
   meta: [
     {
       name: "description",
-      content: "FaySo Labs",
+      content:
+        "FaySo Labs is a software company building focused business platforms, AI learning tools, and reliable cloud services.",
     },
   ],
 };
