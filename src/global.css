@@ -2204,3 +2204,45 @@ body {
   color: #ffffff;
   background: var(--fs-accent);
 }
+
+
+/* ===== Careers Editorial Studio Gallery ===== */
+.fs-careers-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .fs-careers-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fs-careers-photo-card {
+  margin: 0;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: var(--fs-bg-elevated);
+  border: 1px solid var(--fs-border);
+  box-shadow: var(--fs-shadow-card);
+}
+
+.fs-careers-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fs-careers-photo-card:hover .fs-careers-photo {
+  transform: scale(1.03);
+}
+
+.fs-careers-caption {
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  color: var(--fs-text-muted);
+  border-top: 1px solid var(--fs-border);
+}

@@ -34,7 +34,7 @@ export default component$(() => {
     <>
       <PageHero
         eyebrow="Team"
-        title="People behind FaySo Labs."
+        title="People behind FaySo."
         lead="A product-driven software company dedicated to building calm, high-craft tools for businesses, educators, and modern teams."
       />
 
@@ -93,11 +93,11 @@ export default component$(() => {
 });
 
 export const head: DocumentHead = {
-  title: "Team — FaySo Labs",
+  title: "Team — FaySo",
   meta: [
     {
       name: "description",
-      content: "Meet the leadership and values behind FaySo Labs.",
+      content: "Meet the leadership and engineering minds at FaySo Labs.",
     },
   ],
 };

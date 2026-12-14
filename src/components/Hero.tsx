@@ -18,7 +18,7 @@ export const Hero = component$(() => {
 
       <div class="fs-container fs-hero-editorial-inner">
         <div class="fs-hero-lockup">
-          <span class="fs-eyebrow fs-eyebrow--cosmic">FaySo Labs</span>
+          <span class="fs-eyebrow fs-eyebrow--cosmic">FaySo</span>
           <span class="fs-hero-motto">
             A place where ideas become creations.
             <span class="fs-motto-bar" aria-hidden="true" />

@@ -19,7 +19,7 @@ export const ProductShowcase = component$(() => {
             <span class="fs-kicker">Products</span>
             <h2 class="fs-h2">Ten focused products. One unified studio.</h2>
             <p class="fs-lead">
-              Every product under FaySo Labs solves a real operational problem
+              Every product under FaySo solves a real operational problem
               with clean architecture and dependable performance.
             </p>
           </div>

@@ -14,8 +14,41 @@ export default component$(() => {
       <PageHero
         eyebrow="Careers"
         title="Build products people rely on."
-        lead="We operate as a remote-first studio where engineers and designers have high autonomy, direct impact, and room to do their best work."
+        lead="We operate as a remote-first company where engineers and designers in FaySo Labs have high autonomy, direct impact, and room to do their best work."
       />
+
+      <section class="fs-section">
+        <div class="fs-container">
+          <div class="fs-careers-gallery">
+            <figure class="fs-careers-photo-card fs-reveal">
+              <img
+                src="/images/careers-studio.jpg"
+                alt="FaySo Labs engineering workstation and design environment"
+                width={1200}
+                height={750}
+                loading="eager"
+                class="fs-careers-photo"
+              />
+              <figcaption class="fs-careers-caption">
+                Craft-focused engineering environments built for deep work.
+              </figcaption>
+            </figure>
+            <figure class="fs-careers-photo-card fs-reveal">
+              <img
+                src="/images/careers-collab.jpg"
+                alt="FaySo product and engineering collaboration session"
+                width={1200}
+                height={750}
+                loading="eager"
+                class="fs-careers-photo"
+              />
+              <figcaption class="fs-careers-caption">
+                Small, high-ownership teams shipping from architecture to production.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
 
       <section class="fs-section fs-band-alt">
         <div class="fs-container">
@@ -76,11 +109,11 @@ export default component$(() => {
 });
 
 export const head: DocumentHead = {
-  title: "Careers — FaySo Labs",
+  title: "Careers — FaySo",
   meta: [
     {
       name: "description",
-      content: "Explore open roles and remote-first culture at FaySo Labs.",
+      content: "Explore open roles and remote-first culture at FaySo.",
     },
   ],
 };

@@ -10,8 +10,8 @@ export const Footer = component$(() => {
       <div class="fs-container">
         <div class="fs-footer-grid">
           <div class="fs-footer-brand-col">
-            <Link href="/" aria-label="FaySo Labs Home" class="fs-brand-link">
-              <FaysoLabsMark class="fs-footer-logo" label="FaySo Labs" />
+            <Link href="/" aria-label="FaySo Home" class="fs-brand-link">
+              <FaysoLabsMark class="fs-footer-logo" label="FaySo" />
             </Link>
             <p class="fs-footer-tagline">
               Independent software company crafting focused business, AI, and
@@ -70,7 +70,7 @@ export const Footer = component$(() => {
 
         <div class="fs-footer-bottom">
           <div class="fs-footer-copy">
-            © {new Date().getFullYear()} FaySo Labs. All rights reserved.
+            © {new Date().getFullYear()} FaySo. All rights reserved.
           </div>
           <div class="fs-footer-copy">
             {COMPANY_CONTACT.email}

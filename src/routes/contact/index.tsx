@@ -143,7 +143,7 @@ export default component$(() => {
             <div class="fs-contact-aside">
               <div class="fs-pillar-card">
                 <span class="fs-kicker">Direct Channels</span>
-                <h2 class="fs-contact-heading">FaySo Labs</h2>
+                <h2 class="fs-contact-heading">FaySo</h2>
                 <p class="fs-pillar-desc">
                   General inquiries, partnerships, and support:
                 </p>
@@ -185,11 +185,11 @@ export default component$(() => {
 });
 
 export const head: DocumentHead = {
-  title: "Contact — FaySo Labs",
+  title: "Contact — FaySo",
   meta: [
     {
       name: "description",
-      content: "Contact FaySo Labs at contact@fayso.org or connect on LinkedIn, X, Instagram, and Facebook.",
+      content: "Contact FaySo at contact@fayso.org or connect on LinkedIn, X, Instagram, and Facebook.",
     },
   ],
 };

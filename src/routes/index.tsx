@@ -19,12 +19,12 @@ export default component$(() => {
 });
 
 export const head: DocumentHead = {
-  title: "FaySo Labs — A Place Where Ideas Become Creations",
+  title: "FaySo — A Place Where Ideas Become Creations",
   meta: [
     {
       name: "description",
       content:
-        "FaySo Labs is a software company building focused business platforms, AI learning tools, and cross-framework developer ecosystems.",
+        "FaySo is a software company building focused business platforms, AI learning tools, and cross-framework developer ecosystems.",
     },
   ],
 };

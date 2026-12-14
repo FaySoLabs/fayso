@@ -12,8 +12,9 @@ export const Services = component$(() => {
           <span class="fs-kicker">Capabilities</span>
           <h2 class="fs-h2">Engineering built for lasting value.</h2>
           <p class="fs-lead">
-            Alongside our product suite, FaySo Labs partners with ambitious
-            teams to architect, design, and scale mission-critical software.
+            Alongside our product suite, FaySo Labs — our engineering and R&amp;D
+            team — partners with ambitious organizations to architect, design,
+            and scale mission-critical software.
           </p>
           <Link href="/contact" class="fs-editorial-link">
             Start a conversation
