@@ -1109,3 +1109,672 @@ body {
     }
   }
 }
+
+
+/* ==========================================================================
+   FaySo Cosmic Banner Backdrop, Orbital Motion & Kinetic UI/UX
+   ========================================================================== */
+
+@keyframes fs-orbit-drift {
+  0% {
+    stroke-dashoffset: 0;
+    transform: rotate(0deg);
+  }
+  50% {
+    stroke-dashoffset: -120;
+    transform: rotate(4deg);
+  }
+  100% {
+    stroke-dashoffset: -240;
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes fs-orb-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.08);
+    opacity: 0.96;
+  }
+}
+
+@keyframes fs-float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fs-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fs-pulse-beacon {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(108 59 255 / 0.55);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 7px rgb(108 59 255 / 0);
+  }
+}
+
+@keyframes fs-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fs-stage-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ===== Shared Cosmic Banner Canvas ===== */
+.fs-orbital-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(120% 90% at 88% 82%, rgb(108 59 255 / 0.22) 0%, transparent 55%),
+    radial-gradient(80% 70% at 15% 15%, rgb(59 160 255 / 0.14) 0%, transparent 55%),
+    linear-gradient(125deg, #050816 0%, #090e26 52%, #0e1334 100%);
+}
+
+.fs-orbital-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(148 163 184 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 184 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+}
+
+.fs-orbital-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(72px);
+  animation: fs-orb-breathe 11s ease-in-out infinite;
+}
+
+.fs-orbital-orb--purple {
+  width: 440px;
+  height: 440px;
+  right: -80px;
+  bottom: -140px;
+  background: rgb(108 59 255 / 0.32);
+}
+
+.fs-orbital-orb--blue {
+  width: 340px;
+  height: 340px;
+  left: -90px;
+  top: -110px;
+  background: rgb(59 160 255 / 0.22);
+  animation-delay: -4s;
+}
+
+.fs-orbital-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fs-orbital-arc {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.fs-orbital-arc--1 {
+  animation: fs-orbit-drift 20s ease-in-out infinite;
+}
+
+.fs-orbital-arc--2 {
+  animation: fs-orbit-drift 28s ease-in-out infinite reverse;
+}
+
+.fs-orbital-arc--3 {
+  animation: fs-orbit-drift 16s ease-in-out infinite;
+}
+
+.fs-orbital-watermark {
+  animation: fs-float-slow 9s ease-in-out infinite;
+}
+
+/* ===== Cosmic Hero Layout ===== */
+.fs-hero--cosmic {
+  padding-block: clamp(3.5rem, 7vw, 6.25rem) clamp(2.5rem, 5vw, 3.75rem);
+  text-align: left;
+  color: #f8fafc;
+  border-bottom: 1px solid rgb(248 250 252 / 0.08);
+}
+
+.fs-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.fs-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fs-hero-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.fs-eyebrow--cosmic {
+  margin-bottom: 0;
+  color: #e2e8f0;
+  background: rgb(108 59 255 / 0.18);
+  border-color: rgb(139 92 246 / 0.42);
+  backdrop-filter: blur(8px);
+}
+
+.fs-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #8b5cf6;
+  animation: fs-pulse-beacon 2.4s ease-in-out infinite;
+}
+
+.fs-pulse-dot--jade {
+  background: #0fae8d;
+  box-shadow: 0 0 0 0 rgb(15 174 141 / 0.55);
+}
+
+.fs-hero-motto {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgb(226 232 240 / 0.86);
+  letter-spacing: -0.01em;
+}
+
+.fs-motto-bar {
+  display: block;
+  width: 2.25rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6c3bff, #3ba0ff);
+}
+
+.fs-hero-title--cosmic {
+  max-width: 14ch;
+  font-size: clamp(2.35rem, 5.2vw, 4.35rem);
+  color: #ffffff;
+}
+
+.fs-gradient-animate {
+  background: linear-gradient(120deg, #8b5cf6 0%, #3ba0ff 45%, #70d6c2 80%, #8b5cf6 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fs-gradient-shift 7s ease infinite;
+}
+
+.fs-hero-subtitle--cosmic {
+  max-width: 52ch;
+  color: rgb(203 213 225 / 0.9);
+  margin: 1.35rem 0 2rem;
+}
+
+.fs-cta-row--left {
+  justify-content: flex-start;
+}
+
+.fs-btn-glow {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgb(108 59 255 / 0.42);
+}
+
+.fs-btn-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgb(255 255 255 / 0.24) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 550ms ease;
+}
+
+.fs-btn-glow:hover::after {
+  transform: translateX(120%);
+}
+
+.fs-btn-glass {
+  background: rgb(255 255 255 / 0.08);
+  color: #f8fafc;
+  border-color: rgb(255 255 255 / 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.fs-btn-glass:hover {
+  background: rgb(255 255 255 / 0.14);
+  border-color: rgb(255 255 255 / 0.34);
+  transform: translateY(-1px);
+}
+
+/* ===== 3D Floating Ecosystem Stage Card ===== */
+.fs-hero-stage {
+  perspective: 1100px;
+}
+
+.fs-stage-card {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: 1.4rem;
+  background: linear-gradient(155deg, rgb(17 24 54 / 0.88), rgb(10 14 34 / 0.94));
+  border: 1px solid rgb(139 92 246 / 0.28);
+  box-shadow:
+    0 24px 60px rgb(0 0 0 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(18px);
+  transform: rotateY(-5deg) rotateX(3deg);
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: fs-float-slow 7.5s ease-in-out infinite;
+}
+
+.fs-stage-card:hover {
+  transform: rotateY(0deg) rotateX(0deg) translateY(-4px);
+}
+
+.fs-stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.fs-stage-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fs-stage-symbol {
+  width: 2.1rem;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.fs-stage-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.fs-stage-sub {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.fs-stage-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #a7f3d0;
+  background: rgb(15 174 141 / 0.16);
+  border: 1px solid rgb(15 174 141 / 0.35);
+}
+
+.fs-stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.fs-stage-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: 0.85rem;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.06);
+  animation: fs-stage-row-in 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--fs-row-delay, 0ms);
+}
+
+.fs-stage-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.fs-stage-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.fs-stage-role {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.fs-stage-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.fs-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+
+/* ===== Hero Bottom Metrics Strip ===== */
+.fs-hero-metrics {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.fs-metric-cell {
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.fs-metric-value {
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #ffffff 0%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fs-metric-label {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+@media (max-width: 960px) {
+  .fs-hero--cosmic {
+    text-align: center;
+  }
+  .fs-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .fs-hero-copy {
+    align-items: center;
+  }
+  .fs-hero-badge-row {
+    justify-content: center;
+  }
+  .fs-hero-motto {
+    align-items: center;
+  }
+  .fs-cta-row--left {
+    justify-content: center;
+  }
+  .fs-stage-card {
+    transform: none;
+    text-align: left;
+  }
+  .fs-hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    text-align: left;
+  }
+}
+
+/* ===== Infinite Kinetic Product Marquee ===== */
+.fs-marquee-band {
+  position: relative;
+  overflow: hidden;
+  padding-block: 1.15rem;
+  background: var(--fs-bg-elevated);
+  border-bottom: 1px solid var(--fs-border);
+}
+
+.fs-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  width: max-content;
+  animation: fs-marquee-scroll 42s linear infinite;
+}
+
+.fs-marquee-band:hover .fs-marquee-track {
+  animation-play-state: paused;
+}
+
+.fs-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--fs-bg);
+  border: 1px solid var(--fs-border);
+  text-decoration: none;
+  color: var(--fs-text);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.fs-marquee-item:hover {
+  transform: translateY(-2px);
+  border-color: rgb(108 59 255 / 0.45);
+  box-shadow: 0 8px 20px rgb(108 59 255 / 0.12);
+}
+
+.fs-marquee-logo {
+  height: 1.35rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.fs-marquee-icon-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.fs-marquee-pill {
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--fs-accent);
+  background: color-mix(in srgb, var(--fs-accent) 10%, transparent);
+}
+
+.fs-marquee-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(2.5rem, 8vw, 7rem);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fs-marquee-fade--left {
+  left: 0;
+  background: linear-gradient(90deg, var(--fs-bg-elevated) 0%, transparent 100%);
+}
+
+.fs-marquee-fade--right {
+  right: 0;
+  background: linear-gradient(270deg, var(--fs-bg-elevated) 0%, transparent 100%);
+}
+
+/* ===== Kinetic Card Hover Sheen (Services & Products) ===== */
+.fs-pillar-card,
+.fs-product-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.fs-pillar-card::before,
+.fs-product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgb(108 59 255 / 0.45), rgb(59 160 255 / 0.35), transparent 65%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.fs-pillar-card:hover,
+.fs-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    var(--fs-shadow-card),
+    0 14px 36px rgb(108 59 255 / 0.14);
+}
+
+.fs-pillar-card:hover::before,
+.fs-product-card:hover::before {
+  opacity: 1;
+}
+
+/* ===== Cosmic Banner Company CTA & Inner Page Hero ===== */
+.fs-cta-card--cosmic {
+  position: relative;
+  overflow: hidden;
+  color: #f8fafc;
+  border-color: rgb(139 92 246 / 0.3);
+}
+
+.fs-cta-card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 60ch;
+}
+
+.fs-kicker--cosmic {
+  color: #a5b4fc;
+}
+
+.fs-h2--cosmic,
+.fs-page-title--cosmic {
+  color: #ffffff;
+}
+
+.fs-lead--cosmic {
+  color: rgb(203 213 225 / 0.9);
+}
+
+.fs-page-hero--cosmic {
+  position: relative;
+  overflow: hidden;
+  color: #f8fafc;
+  border-bottom: 1px solid rgb(248 250 252 / 0.08);
+}
+
+.fs-page-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-orbital-orb,
+  .fs-orbital-arc,
+  .fs-orbital-watermark,
+  .fs-gradient-animate,
+  .fs-pulse-dot,
+  .fs-stage-card,
+  .fs-stage-row,
+  .fs-marquee-track {
+    animation: none !important;
+  }
+}
