@@ -1,78 +1,68 @@
 import { component$ } from "@qwik.dev/core";
+import {
+  ArrowRight,
+  ExternalLink,
+  Monitor,
+  Moon,
+  Sun,
+  type IconNode,
+} from "lucide";
+
+interface LucideIconProps {
+  readonly icon: IconNode;
+  readonly size?: number;
+  readonly strokeWidth?: number;
+}
+
+export const LucideIcon = component$<LucideIconProps>(
+  ({ icon, size = 16, strokeWidth = 2 }) => (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width={strokeWidth}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      {icon.map(([tag, attrs], idx) => {
+        if (tag === "path") return <path key={idx} {...attrs} />;
+        if (tag === "circle") return <circle key={idx} {...attrs} />;
+        if (tag === "rect") return <rect key={idx} {...attrs} />;
+        if (tag === "line") return <line key={idx} {...attrs} />;
+        if (tag === "polyline") return <polyline key={idx} {...attrs} />;
+        if (tag === "polygon") return <polygon key={idx} {...attrs} />;
+        if (tag === "ellipse") return <ellipse key={idx} {...attrs} />;
+        return null;
+      })}
+    </svg>
+  ),
+);
 
 export const ArrowRightIcon = component$(() => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    aria-hidden="true"
-  >
-    <path d="M5 12h14m-7-7 7 7-7 7" />
-  </svg>
+  <LucideIcon icon={ArrowRight} size={16} />
 ));
 
 export const ExternalLinkIcon = component$(() => (
-  <svg
-    width="12"
-    height="12"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2.2"
-    aria-hidden="true"
-  >
-    <path d="M7 17 17 7M7 7h10v10" />
-  </svg>
+  <LucideIcon icon={ExternalLink} size={12} strokeWidth={2.2} />
 ));
 
 export const SunIcon = component$(() => (
-  <svg
-    width="14"
-    height="14"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-  </svg>
+  <LucideIcon icon={Sun} size={14} />
 ));
 
 export const MoonIcon = component$(() => (
-  <svg
-    width="14"
-    height="14"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    aria-hidden="true"
-  >
-    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-  </svg>
+  <LucideIcon icon={Moon} size={14} />
 ));
 
 export const MonitorIcon = component$(() => (
-  <svg
-    width="14"
-    height="14"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    aria-hidden="true"
-  >
-    <rect x="2" y="3" width="20" height="14" rx="2" />
-    <path d="M8 21h8m-4-4v4" />
-  </svg>
+  <LucideIcon icon={Monitor} size={14} />
 ));
 
-export const SocialIcon = component$<{ name: string }>(({ name }) => {
+/* Brand icons were removed in Lucide v1.x, so social marks stay self-contained */
+export const SocialIcon = component$<{ readonly name: string }>(({ name }) => {
   if (name === "LinkedIn") {
     return (
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
