@@ -1,17 +1,16 @@
 import { $, component$, useSignal, useStore } from "@qwik.dev/core";
 import type { DocumentHead } from "@qwik.dev/router";
-import { ArrowRightIcon, ExternalLinkIcon, SocialIcon } from "../../components/icons/Icons";
+import { ArrowRight, ExternalLink } from "lucide";
+import { Icon, SocialIcon } from "../../components/ui/Icon";
+import { PageHero } from "../../components/ui/PageHero";
 import { COMPANY_CONTACT } from "../../data/company";
-
-interface InquiryFormState {
-  name: string;
-  email: string;
-  topic: string;
-  message: string;
-}
+import {
+  buildInquiryMailto,
+  type InquiryPayload,
+} from "../../services/contact.service";
 
 export default component$(() => {
-  const form = useStore<InquiryFormState>({
+  const form = useStore<InquiryPayload>({
     name: "",
     email: "",
     topic: "Product Inquiry",
@@ -23,24 +22,15 @@ export default component$(() => {
     submitted.value = true;
   });
 
-  const mailtoHref = `mailto:${COMPANY_CONTACT.email}?subject=${encodeURIComponent(
-    `[${form.topic}] from ${form.name || "Website Visitor"}`,
-  )}&body=${encodeURIComponent(
-    `${form.message}\n\nReply to: ${form.email || "N/A"}`,
-  )}`;
+  const mailtoHref = buildInquiryMailto(form);
 
   return (
     <>
-      <section class="fs-page-hero">
-        <div class="fs-container">
-          <span class="fs-eyebrow">Contact</span>
-          <h1 class="fs-page-title">Let&apos;s start a conversation.</h1>
-          <p class="fs-lead">
-            Reach out for product demos, partnerships, enterprise licensing, or
-            custom software inquiries.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Contact"
+        title="Let's start a conversation."
+        lead="Reach out for product demos, partnerships, enterprise licensing, or custom software inquiries."
+      />
 
       <section class="fs-section fs-band-alt">
         <div class="fs-container">
@@ -60,7 +50,7 @@ export default component$(() => {
                   <div class="fs-contact-success-actions">
                     <a href={mailtoHref} class="fs-btn fs-btn-primary fs-btn-sm">
                       Open Email Client
-                      <ArrowRightIcon />
+                      <Icon icon={ArrowRight} size={16} />
                     </a>
                     <button
                       type="button"
@@ -139,7 +129,7 @@ export default component$(() => {
 
                   <button type="submit" class="fs-btn fs-btn-primary">
                     Continue
-                    <ArrowRightIcon />
+                    <Icon icon={ArrowRight} size={16} />
                   </button>
                 </form>
               )}
@@ -176,7 +166,7 @@ export default component$(() => {
                       </span>
                       <span class="fs-social-handle">
                         {social.handle}
-                        <ExternalLinkIcon />
+                        <Icon icon={ExternalLink} size={12} strokeWidth={2.2} />
                       </span>
                     </a>
                   ))}

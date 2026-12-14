@@ -10,20 +10,15 @@ import { Navbar } from "../components/Navbar";
 import {
   ThemeActionsContext,
   ThemeContext,
-  type ThemeMode,
   type ThemeState,
 } from "../context/theme.context";
-
-const THEME_ORDER: readonly ThemeMode[] = ["system", "light", "dark"];
+import { getNextThemeMode } from "../services/theme.service";
 
 export default component$(() => {
   const theme = useStore<ThemeState>({ mode: "system" });
 
   const cycleTheme$ = $(() => {
-    const next =
-      THEME_ORDER[(THEME_ORDER.indexOf(theme.mode) + 1) % THEME_ORDER.length] ??
-      "system";
-    theme.mode = next;
+    theme.mode = getNextThemeMode(theme.mode);
   });
 
   useContextProvider(ThemeContext, theme);

@@ -1,38 +1,29 @@
 import { component$, useSignal } from "@qwik.dev/core";
-import { FAYSO_PRODUCTS, type ProductSuite } from "../data/products";
-import { ExternalLinkIcon } from "./icons/Icons";
-
-type FilterValue = "all" | ProductSuite;
-
-const FILTERS: readonly { value: FilterValue; label: string }[] = [
-  { value: "all", label: `All (${FAYSO_PRODUCTS.length})` },
-  { value: "business", label: "Business & Commerce" },
-  { value: "ai", label: "AI & Productivity" },
-  { value: "developer", label: "Platform & Security" },
-];
+import { ExternalLink } from "lucide";
+import {
+  PRODUCT_FILTERS,
+  filterProducts,
+  type ProductFilter,
+} from "../services/products.service";
+import { Badge } from "./ui/Badge";
+import { Icon } from "./ui/Icon";
+import { SectionHeader } from "./ui/SectionHeader";
 
 export const ProductShowcase = component$(() => {
-  const activeFilter = useSignal<FilterValue>("all");
-
-  const visibleProducts =
-    activeFilter.value === "all"
-      ? FAYSO_PRODUCTS
-      : FAYSO_PRODUCTS.filter((p) => p.suite === activeFilter.value);
+  const activeFilter = useSignal<ProductFilter>("all");
+  const visibleProducts = filterProducts(activeFilter.value);
 
   return (
     <section id="products" class="fs-section">
       <div class="fs-container">
-        <div class="fs-section-head">
-          <span class="fs-kicker">Products</span>
-          <h2 class="fs-h2">Ten focused products. One unified company.</h2>
-          <p class="fs-lead">
-            Every product under FaySo Labs is built to solve a real operational
-            problem with clean design and dependable performance.
-          </p>
-        </div>
+        <SectionHeader
+          kicker="Products"
+          title="Ten focused products. One unified company."
+          lead="Every product under FaySo Labs is built to solve a real operational problem with clean design and dependable performance."
+        />
 
         <div class="fs-filter-bar" role="tablist" aria-label="Filter products by category">
-          {FILTERS.map((f) => (
+          {PRODUCT_FILTERS.map((f) => (
             <button
               key={f.value}
               type="button"
@@ -86,7 +77,7 @@ export const ProductShowcase = component$(() => {
                       <span class="fs-product-name">{product.name}</span>
                     </div>
                   )}
-                  <span class="fs-suite-tag">{product.suiteLabel}</span>
+                  <Badge label={product.suiteLabel} />
                 </div>
 
                 <p class="fs-product-desc">{product.tagline}</p>
@@ -103,7 +94,7 @@ export const ProductShowcase = component$(() => {
                     aria-label={`Visit ${product.name}`}
                   >
                     Visit
-                    <ExternalLinkIcon />
+                    <Icon icon={ExternalLink} size={12} strokeWidth={2.2} />
                   </a>
                 </div>
               </div>

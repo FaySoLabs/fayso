@@ -1,47 +1,47 @@
 import { component$ } from "@qwik.dev/core";
 import { Link, type DocumentHead } from "@qwik.dev/router";
-import { ArrowRightIcon } from "../../components/icons/Icons";
+import { ArrowRight } from "lucide";
+import { Badge } from "../../components/ui/Badge";
+import { Icon } from "../../components/ui/Icon";
+import { PageHero } from "../../components/ui/PageHero";
+import { SectionHeader } from "../../components/ui/SectionHeader";
 import { COMPANY_CONTACT, OPEN_ROLES } from "../../data/company";
+import { buildRoleApplicationMailto } from "../../services/contact.service";
 
 export default component$(() => {
   return (
     <>
-      <section class="fs-page-hero">
-        <div class="fs-container">
-          <span class="fs-eyebrow">Careers</span>
-          <h1 class="fs-page-title">Build products people rely on.</h1>
-          <p class="fs-lead">
-            We operate as a remote-first studio where engineers and designers
-            have high autonomy, direct impact, and room to do their best work.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Careers"
+        title="Build products people rely on."
+        lead="We operate as a remote-first studio where engineers and designers have high autonomy, direct impact, and room to do their best work."
+      />
 
       <section class="fs-section fs-band-alt">
         <div class="fs-container">
-          <div class="fs-section-head">
-            <span class="fs-kicker">Open Positions</span>
-            <h2 class="fs-h2">Current opportunities.</h2>
-          </div>
+          <SectionHeader
+            kicker="Open Positions"
+            title="Current opportunities."
+          />
 
           <div class="fs-roles-list">
             {OPEN_ROLES.map((role) => (
               <article key={role.id} class="fs-role-card">
                 <div class="fs-role-main">
                   <div class="fs-role-meta">
-                    <span class="fs-suite-tag">{role.team}</span>
-                    <span class="fs-suite-tag">{role.location}</span>
-                    <span class="fs-suite-tag">{role.type}</span>
+                    <Badge label={role.team} />
+                    <Badge label={role.location} />
+                    <Badge label={role.type} />
                   </div>
                   <h3 class="fs-role-title">{role.title}</h3>
                   <p class="fs-pillar-desc">{role.summary}</p>
                 </div>
                 <a
-                  href={`mailto:${COMPANY_CONTACT.email}?subject=${encodeURIComponent(`Application: ${role.title}`)}`}
+                  href={buildRoleApplicationMailto(role.title)}
                   class="fs-btn fs-btn-secondary fs-btn-sm"
                 >
                   Apply
-                  <ArrowRightIcon />
+                  <Icon icon={ArrowRight} size={16} />
                 </a>
               </article>
             ))}
@@ -65,7 +65,7 @@ export default component$(() => {
             <div class="fs-cta-row">
               <Link href="/contact" class="fs-btn fs-btn-primary">
                 Get in Touch
-                <ArrowRightIcon />
+                <Icon icon={ArrowRight} size={16} />
               </Link>
             </div>
           </div>

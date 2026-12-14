@@ -1,6 +1,7 @@
 import { component$ } from "@qwik.dev/core";
 import { Link } from "@qwik.dev/router";
-import { ArrowRightIcon } from "./icons/Icons";
+import { ArrowRight } from "lucide";
+import { Icon } from "./ui/Icon";
 
 export const CompanyCta = component$(() => {
   return (
@@ -16,7 +17,7 @@ export const CompanyCta = component$(() => {
           <div class="fs-cta-row">
             <Link href="/contact" class="fs-btn fs-btn-primary">
               Contact Us
-              <ArrowRightIcon />
+              <Icon icon={ArrowRight} size={16} />
             </Link>
             <Link href="/careers" class="fs-btn fs-btn-secondary">
               Explore Careers

@@ -1,20 +1,13 @@
 import { component$ } from "@qwik.dev/core";
-import {
-  ArrowRight,
-  ExternalLink,
-  Monitor,
-  Moon,
-  Sun,
-  type IconNode,
-} from "lucide";
+import type { IconNode } from "lucide";
 
-interface LucideIconProps {
+interface IconProps {
   readonly icon: IconNode;
   readonly size?: number;
   readonly strokeWidth?: number;
 }
 
-export const LucideIcon = component$<LucideIconProps>(
+export const Icon = component$<IconProps>(
   ({ icon, size = 16, strokeWidth = 2 }) => (
     <svg
       width={size}
@@ -40,26 +33,6 @@ export const LucideIcon = component$<LucideIconProps>(
     </svg>
   ),
 );
-
-export const ArrowRightIcon = component$(() => (
-  <LucideIcon icon={ArrowRight} size={16} />
-));
-
-export const ExternalLinkIcon = component$(() => (
-  <LucideIcon icon={ExternalLink} size={12} strokeWidth={2.2} />
-));
-
-export const SunIcon = component$(() => (
-  <LucideIcon icon={Sun} size={14} />
-));
-
-export const MoonIcon = component$(() => (
-  <LucideIcon icon={Moon} size={14} />
-));
-
-export const MonitorIcon = component$(() => (
-  <LucideIcon icon={Monitor} size={14} />
-));
 
 /* Brand icons were removed in Lucide v1.x, so social marks stay self-contained */
 export const SocialIcon = component$<{ readonly name: string }>(({ name }) => {

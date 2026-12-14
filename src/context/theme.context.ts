@@ -1,6 +1,7 @@
 import { createContextId, type QRL } from "@qwik.dev/core";
+import type { ThemeMode } from "../services/theme.service";
 
-export type ThemeMode = "system" | "light" | "dark";
+export type { ThemeMode };
 
 export interface ThemeState {
   mode: ThemeMode;

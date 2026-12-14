@@ -1,6 +1,9 @@
 import { component$ } from "@qwik.dev/core";
 import { Link, type DocumentHead } from "@qwik.dev/router";
-import { ArrowRightIcon, ExternalLinkIcon } from "../../components/icons/Icons";
+import { ArrowRight, ExternalLink } from "lucide";
+import { Icon } from "../../components/ui/Icon";
+import { PageHero } from "../../components/ui/PageHero";
+import { SectionHeader } from "../../components/ui/SectionHeader";
 import { COMPANY_CONTACT } from "../../data/company";
 
 const VALUES = [
@@ -29,16 +32,11 @@ export default component$(() => {
 
   return (
     <>
-      <section class="fs-page-hero">
-        <div class="fs-container">
-          <span class="fs-eyebrow">Team</span>
-          <h1 class="fs-page-title">People behind FaySo Labs.</h1>
-          <p class="fs-lead">
-            A product-driven software company dedicated to building calm,
-            high-craft tools for businesses, educators, and modern teams.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Team"
+        title="People behind FaySo Labs."
+        lead="A product-driven software company dedicated to building calm, high-craft tools for businesses, educators, and modern teams."
+      />
 
       <section class="fs-section fs-band-alt">
         <div class="fs-container">
@@ -51,10 +49,7 @@ export default component$(() => {
               <h2 class="fs-leader-name">{founder.name}</h2>
               <p class="fs-pillar-desc">{founder.bio}</p>
               <div class="fs-leader-actions">
-                <a
-                  href={`mailto:${founder.email}`}
-                  class="fs-link-pill"
-                >
+                <a href={`mailto:${founder.email}`} class="fs-link-pill">
                   {founder.email}
                 </a>
                 <a
@@ -64,7 +59,7 @@ export default component$(() => {
                   class="fs-link-pill"
                 >
                   LinkedIn
-                  <ExternalLinkIcon />
+                  <Icon icon={ExternalLink} size={12} strokeWidth={2.2} />
                 </a>
               </div>
             </div>
@@ -74,10 +69,7 @@ export default component$(() => {
 
       <section class="fs-section">
         <div class="fs-container">
-          <div class="fs-section-head">
-            <span class="fs-kicker">Culture</span>
-            <h2 class="fs-h2">How we work.</h2>
-          </div>
+          <SectionHeader kicker="Culture" title="How we work." />
           <div class="fs-pillars-grid">
             {VALUES.map((v) => (
               <article key={v.number} class="fs-pillar-card">
@@ -91,7 +83,7 @@ export default component$(() => {
           <div class="fs-page-cta-inline">
             <Link href="/careers" class="fs-btn fs-btn-primary">
               Join Our Team
-              <ArrowRightIcon />
+              <Icon icon={ArrowRight} size={16} />
             </Link>
           </div>
         </div>

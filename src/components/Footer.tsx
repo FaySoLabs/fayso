@@ -2,7 +2,7 @@ import { component$ } from "@qwik.dev/core";
 import { Link } from "@qwik.dev/router";
 import { COMPANY_CONTACT } from "../data/company";
 import { FaysoLabsMark } from "./brand/FaysoMarks";
-import { SocialIcon } from "./icons/Icons";
+import { SocialIcon } from "./ui/Icon";
 
 export const Footer = component$(() => {
   return (

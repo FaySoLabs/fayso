@@ -1,12 +1,16 @@
 import { component$, useContext } from "@qwik.dev/core";
 import { Link } from "@qwik.dev/router";
+import { Monitor, Moon, Sun } from "lucide";
 import { ThemeActionsContext, ThemeContext } from "../context/theme.context";
 import { FaysoPrimaryMark } from "./brand/FaysoMarks";
-import { MonitorIcon, MoonIcon, SunIcon } from "./icons/Icons";
+import { Icon } from "./ui/Icon";
 
 export const Navbar = component$(() => {
   const theme = useContext(ThemeContext);
   const { cycleTheme$ } = useContext(ThemeActionsContext);
+
+  const themeIcon =
+    theme.mode === "dark" ? Moon : theme.mode === "light" ? Sun : Monitor;
 
   return (
     <header class="fs-header">
@@ -41,13 +45,7 @@ export const Navbar = component$(() => {
             aria-label={`Theme mode: ${theme.mode}. Click to switch.`}
             title={`Theme: ${theme.mode}`}
           >
-            {theme.mode === "dark" ? (
-              <MoonIcon />
-            ) : theme.mode === "light" ? (
-              <SunIcon />
-            ) : (
-              <MonitorIcon />
-            )}
+            <Icon icon={themeIcon} size={14} />
             <span class="fs-theme-label">{theme.mode}</span>
           </button>
 
