@@ -159,11 +159,10 @@ export default component$(() => {
                       target="_blank"
                       rel="noreferrer"
                       class="fs-social-row"
+                      aria-label={`${social.name}: ${social.handle}`}
+                      title={social.name}
                     >
-                      <span class="fs-social-inline">
-                        <SocialIcon name={social.name} />
-                        <span>{social.name}</span>
-                      </span>
+                      <SocialIcon name={social.name} />
                       <span class="fs-social-handle">
                         {social.handle}
                         <Icon icon={ExternalLink} size={12} strokeWidth={2.2} />

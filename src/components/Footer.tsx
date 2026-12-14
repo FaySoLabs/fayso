@@ -49,21 +49,22 @@ export const Footer = component$(() => {
 
           <div class="fs-footer-col">
             <h3 class="fs-footer-heading">Connect</h3>
-            <ul class="fs-footer-list">
+            <div class="fs-social-icons">
               {COMPANY_CONTACT.socials.map((social) => (
-                <li key={social.name}>
-                  <a
-                    href={social.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    class="fs-nav-link fs-social-inline"
-                  >
-                    <SocialIcon name={social.name} />
-                    <span>{social.name}</span>
-                  </a>
-                </li>
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="fs-social-icon-btn"
+                  aria-label={social.name}
+                  title={social.name}
+                  data-tooltip={social.name}
+                >
+                  <SocialIcon name={social.name} />
+                </a>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
 
