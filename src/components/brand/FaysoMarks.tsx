@@ -19,7 +19,7 @@ export const FaysoSymbol = component$<MarkProps>(({ class: className, label }) =
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 527 497"
+      viewBox="-16 -16 559 529"
       role="img"
       aria-label={label ?? "FaySo interlocking symbol"}
       class={className}
