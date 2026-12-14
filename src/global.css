@@ -2246,3 +2246,141 @@ body {
   color: var(--fs-text-muted);
   border-top: 1px solid var(--fs-border);
 }
+
+
+/* ===== Careers Application Modal ===== */
+.fs-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(5 8 22 / 0.72);
+  backdrop-filter: blur(10px);
+}
+
+.fs-modal-card {
+  width: 100%;
+  max-width: 600px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 1.25rem;
+  background: var(--fs-bg-elevated);
+  border: 1px solid var(--fs-border-strong);
+  box-shadow: 0 28px 70px rgb(0 0 0 / 0.45);
+}
+
+.fs-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.fs-modal-title {
+  margin: 0.25rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--fs-text);
+}
+
+.fs-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--fs-border);
+  background: transparent;
+  color: var(--fs-text-muted);
+  cursor: pointer;
+}
+
+.fs-apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fs-apply-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .fs-apply-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fs-text-muted);
+}
+
+.fs-field input[type="text"],
+.fs-field input[type="email"],
+.fs-field input[type="url"],
+.fs-field textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--fs-border-strong);
+  background: var(--fs-bg);
+  color: var(--fs-text);
+  font-size: 0.9rem;
+}
+
+.fs-file-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.65rem;
+  border: 1px dashed var(--fs-border-strong);
+  background: var(--fs-bg);
+  color: var(--fs-text);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.fs-file-input-wrap input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fs-apply-error {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #ef4444;
+}
+
+.fs-apply-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.fs-apply-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 1.5rem 0.5rem;
+  color: var(--fs-text);
+}
