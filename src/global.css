@@ -86,12 +86,12 @@ body {
 
 /* ===== Layout Containers ===== */
 .fs-container {
-  width: min(1160px, calc(100% - 2.5rem));
+  width: min(1160px, calc(100% - clamp(1.75rem, 5vw, 3rem)));
   margin-inline: auto;
 }
 
 .fs-section {
-  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  padding-block: clamp(3.25rem, 7vw, 7rem);
 }
 
 /* ===== Scroll Progress Hairline ===== */
@@ -139,29 +139,31 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  height: 4rem;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  height: clamp(3.65rem, 6vw, 4.1rem);
 }
 
 .fs-brand-link {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .fs-nav-logo {
-  width: 8.25rem;
+  width: clamp(6.75rem, 16vw, 8.25rem);
   height: auto;
 }
 
 .fs-header-actions {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: clamp(0.45rem, 1.5vw, 0.75rem);
 }
 
 .fs-theme-btn {
   cursor: pointer;
+  min-height: 2.25rem;
 }
 
 .fs-theme-label {
@@ -172,6 +174,54 @@ body {
   min-height: 2.25rem;
   padding: 0.4rem 1rem;
   font-size: 0.825rem;
+}
+
+.fs-mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--fs-border);
+  background: var(--fs-bg-elevated);
+  color: var(--fs-text);
+  cursor: pointer;
+}
+
+.fs-mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--fs-border);
+  background: var(--fs-bg-elevated);
+  padding-block: 1rem 1.25rem;
+}
+
+.fs-mobile-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.fs-mobile-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  color: var(--fs-text);
+  text-decoration: none;
+  font-size: 0.975rem;
+  font-weight: 500;
+}
+
+.fs-mobile-link:hover,
+.fs-mobile-link:focus-visible {
+  background: var(--fs-bg-subtle);
+}
+
+.fs-mobile-cta {
+  margin-top: 0.65rem;
+  width: 100%;
 }
 
 .fs-nav-links {
@@ -193,8 +243,21 @@ body {
   color: var(--fs-text);
 }
 
-@media (max-width: 720px) {
-  .fs-nav-links {
+@media (max-width: 780px) {
+  .fs-nav-links,
+  .fs-header-cta {
+    display: none;
+  }
+  .fs-mobile-toggle {
+    display: inline-flex;
+  }
+  .fs-mobile-drawer {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  .fs-theme-label {
     display: none;
   }
 }
@@ -258,9 +321,9 @@ body {
 .fs-hero-title {
   margin: 0;
   max-width: 15ch;
-  font-size: clamp(2.65rem, 6.2vw, 5.25rem);
+  font-size: clamp(2.15rem, 6.2vw, 5.25rem);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.05;
   letter-spacing: -0.04em;
   color: var(--fs-text);
 }
@@ -286,6 +349,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.875rem;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .fs-cta-row .fs-btn {
+    width: 100%;
+  }
 }
 
 .fs-btn {
@@ -392,8 +462,8 @@ body {
 .fs-pillar-card {
   background: var(--fs-bg-elevated);
   border: 1px solid var(--fs-border);
-  border-radius: 1.5rem;
-  padding: 2rem;
+  border-radius: clamp(1.1rem, 2.5vw, 1.5rem);
+  padding: clamp(1.25rem, 3.5vw, 2rem);
   box-shadow: var(--fs-shadow-card);
 }
 
@@ -477,8 +547,8 @@ body {
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 1.75rem;
-  border-radius: 1.5rem;
+  padding: clamp(1.25rem, 3.2vw, 1.75rem);
+  border-radius: clamp(1.1rem, 2.5vw, 1.5rem);
   background: var(--fs-bg-elevated);
   border: 1px solid var(--fs-border);
   box-shadow: var(--fs-shadow-card);
@@ -506,9 +576,9 @@ body {
 }
 
 .fs-product-logo {
-  height: 2.15rem;
+  height: clamp(1.75rem, 3.5vw, 2.15rem);
   width: auto;
-  max-width: 10.5rem;
+  max-width: min(10.5rem, 56vw);
   object-fit: contain;
 }
 
@@ -653,9 +723,9 @@ body {
 .fs-leader-card {
   display: flex;
   align-items: flex-start;
-  gap: 2rem;
-  padding: 2.25rem;
-  border-radius: 1.5rem;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.35rem, 4vw, 2.25rem);
+  border-radius: clamp(1.1rem, 2.5vw, 1.5rem);
   background: var(--fs-bg-elevated);
   border: 1px solid var(--fs-border);
   box-shadow: var(--fs-shadow-card);
@@ -713,8 +783,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 1.75rem 2rem;
-  border-radius: 1.35rem;
+  padding: clamp(1.25rem, 3.5vw, 1.75rem) clamp(1.25rem, 4vw, 2rem);
+  border-radius: clamp(1.05rem, 2.5vw, 1.35rem);
   background: var(--fs-bg-elevated);
   border: 1px solid var(--fs-border);
   box-shadow: var(--fs-shadow-card);
@@ -853,9 +923,10 @@ body {
 
 .fs-social-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem 1rem;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--fs-border);
   text-decoration: none;
