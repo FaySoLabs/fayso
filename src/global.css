@@ -1,8 +1,8 @@
 @import "@fayso/nostyle-css";
 
-/* ===== FaySo Brand Tokens (Palette A & B + Modern light-dark()) ===== */
+/* ===== FaySo Brand Tokens (Palette A & B) ===== */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --fayso-purple: #6c3bff;
   --fayso-blue: #3ba0ff;
@@ -10,21 +10,50 @@
   --fayso-seagreen: #70d6c2;
   --fayso-navy: #080b1a;
 
-  --fs-bg: light-dark(#fbfbfd, #080b1a);
-  --fs-bg-elevated: light-dark(#ffffff, #0e1328);
-  --fs-bg-subtle: light-dark(#f1f5f9, #121833);
-  --fs-text: light-dark(#0b1020, #f8fafc);
-  --fs-text-muted: light-dark(#475569, #94a3b8);
-  --fs-border: light-dark(rgb(15 23 42 / 0.08), rgb(248 250 252 / 0.1));
-  --fs-border-strong: light-dark(rgb(15 23 42 / 0.16), rgb(248 250 252 / 0.18));
-  --fs-glass: light-dark(rgb(251 251 253 / 0.78), rgb(8 11 26 / 0.78));
-  --fs-shadow-card: light-dark(
-    0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px rgb(15 23 42 / 0.06),
-    0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.45)
-  );
+  --fs-bg: #fbfbfd;
+  --fs-bg-elevated: #ffffff;
+  --fs-bg-subtle: #f1f5f9;
+  --fs-text: #0b1020;
+  --fs-text-muted: #475569;
+  --fs-border: rgb(15 23 42 / 0.08);
+  --fs-border-strong: rgb(15 23 42 / 0.16);
+  --fs-glass: rgb(251 251 253 / 0.78);
+  --fs-shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px rgb(15 23 42 / 0.06);
   --fs-accent: #6c3bff;
   --fs-accent-2: #3ba0ff;
   --fs-gradient: linear-gradient(135deg, #6c3bff 0%, #3ba0ff 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --fs-bg: #080b1a;
+    --fs-bg-elevated: #0e1328;
+    --fs-bg-subtle: #121833;
+    --fs-text: #f8fafc;
+    --fs-text-muted: #94a3b8;
+    --fs-border: rgb(248 250 252 / 0.1);
+    --fs-border-strong: rgb(248 250 252 / 0.18);
+    --fs-glass: rgb(8 11 26 / 0.78);
+    --fs-shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.45);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fs-bg: #080b1a;
+  --fs-bg-elevated: #0e1328;
+  --fs-bg-subtle: #121833;
+  --fs-text: #f8fafc;
+  --fs-text-muted: #94a3b8;
+  --fs-border: rgb(248 250 252 / 0.1);
+  --fs-border-strong: rgb(248 250 252 / 0.18);
+  --fs-glass: rgb(8 11 26 / 0.78);
+  --fs-shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.45);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 /* Declarative Qwik theme state on .fs-app-shell */
@@ -32,13 +61,6 @@
   min-height: 100dvh;
   background-color: var(--fs-bg);
   color: var(--fs-text);
-  color-scheme: light dark;
-}
-.fs-app-shell[data-theme="dark"] {
-  color-scheme: dark;
-}
-.fs-app-shell[data-theme="light"] {
-  color-scheme: light;
 }
 
 /* Base reset & editorial typography */
