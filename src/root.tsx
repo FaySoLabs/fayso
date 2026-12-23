@@ -10,6 +10,9 @@ export default component$(() => {
       <head>
         <meta charset="utf-8" />
         <meta name="color-scheme" content="light dark" />
+        <script
+          dangerouslySetInnerHTML={`try{var t=localStorage.getItem('fayso-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}`}
+        />
         {!isDev && (
           <link
             rel="manifest"
